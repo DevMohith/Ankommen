@@ -1,16 +1,18 @@
 {
   "expo": {
-    "name": "germany-arrival-checklist",
+    "name": "Ankommen",
     "slug": "germany-arrival-checklist",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "germanyarrivalchecklist",
+    "scheme": "ankommen",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.ankommen.app"
     },
     "android": {
+      "package": "com.ankommen.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -32,11 +34,25 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "260752f9-1b07-42d0-8bcd-26a4bf45a18d"
+      }
+    },
+    "owner": "mohithtummala.mt"
   }
 }

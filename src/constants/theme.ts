@@ -9,20 +9,55 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    text: '#1B2321',
+    textSecondary: '#5B6663',
+    textFaint: '#8A938F',
+    background: '#F6F5F1',
+    surface: '#FFFFFF',
+    surfaceAlt: '#EFEDE6',
+    border: '#DEDAD0',
+    accent: '#1D6E75',
+    accentStrong: '#124F55',
+    accentSoft: '#DCEEEC',
+    gold: '#B9822E',
+    goldSoft: '#F3E6CC',
+    success: '#2E7D4F',
+    successSoft: '#DEEEE2',
+    warn: '#B5482B',
+    warnSoft: '#F5E1D9',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    text: '#F2F1EC',
+    textSecondary: '#9FADA9',
+    textFaint: '#6C7A76',
+    background: '#12181A',
+    surface: '#1B2426',
+    surfaceAlt: '#222D2F',
+    border: '#2E3B3D',
+    accent: '#59BDB7',
+    accentStrong: '#8AD6D0',
+    accentSoft: '#1E3A38',
+    gold: '#E0A94B',
+    goldSoft: '#3A2E17',
+    success: '#4CAF77',
+    successSoft: '#1B3226',
+    warn: '#E1815F',
+    warnSoft: '#3B241C',
   },
 } as const;
+
+export type CategoryColorKey = 'accent' | 'gold' | 'warn' | 'success';
+export type Theme = (typeof Colors)['light'] | (typeof Colors)['dark'];
+
+export function getCategoryTint(theme: Theme, color: CategoryColorKey) {
+  const map = {
+    accent: { fg: theme.accentStrong, bg: theme.accentSoft },
+    gold: { fg: theme.gold, bg: theme.goldSoft },
+    warn: { fg: theme.warn, bg: theme.warnSoft },
+    success: { fg: theme.success, bg: theme.successSoft },
+  } as const;
+  return map[color];
+}
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 

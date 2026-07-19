@@ -1,8 +1,8 @@
-# Ankommen — Germany Arrival Checklist
+# Ankommen - Germany Arrival Checklist
 
 A free, ad-supported checklist app for non-EU international students settling in Germany: everything to do after
 landing (Anmeldung, residence permit, banking, health insurance, university enrollment, and more), each step with
-official links, all tracked locally on-device — no sign-in required.
+official links, all tracked locally on-device - no sign-in required.
 
 Built with Expo (React Native + TypeScript) + expo-router, targeting Android and iOS from one codebase.
 

@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { ComponentProps } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
@@ -48,9 +49,16 @@ function SettingsRow({
 export default function SettingsScreen() {
   const theme = useTheme();
   const { resetProgress } = useChecklistProgress();
+  const [aboutVisible, setAboutVisible] = useState(false);
 
   function handleReset() {
-    Alert.alert('Reset progress?', 'This clears every checked item. This can’t be undone.', [
+    const message = 'This clears every checked item. This can’t be undone.';
+    if (Platform.OS === 'web') {
+      // Alert.alert has no reliable web implementation — use the browser's own confirm dialog instead.
+      if (window.confirm(`Reset progress?\n\n${message}`)) resetProgress();
+      return;
+    }
+    Alert.alert('Reset progress?', message, [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Reset', style: 'destructive', onPress: resetProgress },
     ]);
@@ -86,6 +94,7 @@ export default function SettingsScreen() {
               iconBg={theme.surfaceAlt}
               iconColor={theme.textSecondary}
               label="About Ankommen"
+              onPress={() => setAboutVisible(true)}
             />
           </View>
 
@@ -109,8 +118,39 @@ export default function SettingsScreen() {
             is not affiliated with the German government or the Federal Office for Migration and Refugees' own
             "Ankommen" app for newcomers.
           </ThemedText>
+
+          <ThemedText type="small" themeColor="textFaint" style={styles.credit}>
+            Developed by Mohith Tummala
+          </ThemedText>
         </ScrollView>
       </SafeAreaView>
+
+      <Modal visible={aboutVisible} animationType="fade" transparent onRequestClose={() => setAboutVisible(false)}>
+        <Pressable style={styles.modalBackdrop} onPress={() => setAboutVisible(false)}>
+          <Pressable style={[styles.modalCard, { backgroundColor: theme.surface }]} onPress={(e) => e.stopPropagation()}>
+            <ThemedText type="smallBold" style={styles.modalTitle}>
+              Ankommen
+            </ThemedText>
+            <ThemedText type="small" themeColor="textSecondary" style={styles.modalVersion}>
+              Version 1.0.0
+            </ThemedText>
+            <ThemedText type="small" themeColor="textSecondary" style={styles.modalBody}>
+              A free settle-in checklist for non-EU international students in Germany — Anmeldung, residence permit,
+              banking, health insurance, university enrollment, and more, each step with official resource links.
+            </ThemedText>
+            <ThemedText type="small" themeColor="textFaint" style={styles.modalCredit}>
+              Developed by Mohith Tummala
+            </ThemedText>
+            <Pressable
+              style={[styles.modalCloseBtn, { backgroundColor: theme.accent }]}
+              onPress={() => setAboutVisible(false)}>
+              <ThemedText type="smallBold" style={styles.modalCloseLabel}>
+                Close
+              </ThemedText>
+            </Pressable>
+          </Pressable>
+        </Pressable>
+      </Modal>
     </ThemedView>
   );
 }
@@ -127,4 +167,19 @@ const styles = StyleSheet.create({
   roadmapCard: { borderRadius: 14, padding: 13, marginBottom: 16, gap: 4 },
   roadmapBody: { lineHeight: 18, opacity: 0.85 },
   disclaimer: { lineHeight: 18 },
+  credit: { textAlign: 'center', marginTop: 22 },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.45)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
+  modalCard: { width: '100%', maxWidth: 340, borderRadius: 18, padding: 22 },
+  modalTitle: { fontSize: 17, textAlign: 'center' },
+  modalVersion: { textAlign: 'center', marginTop: 2, marginBottom: 14 },
+  modalBody: { lineHeight: 19, textAlign: 'center' },
+  modalCredit: { textAlign: 'center', marginTop: 14 },
+  modalCloseBtn: { marginTop: 18, borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
+  modalCloseLabel: { color: '#fff' },
 });

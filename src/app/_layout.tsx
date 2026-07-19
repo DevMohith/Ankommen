@@ -2,11 +2,10 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
-import mobileAds from 'react-native-google-mobile-ads';
 
 import { ChecklistProgressProvider } from '@/hooks/use-checklist-progress';
 import { useInterstitialOnNavigation } from '@/hooks/use-interstitial-on-navigation';
-import { initInterstitialAds } from '@/services/ads';
+import { initMobileAdsSdk } from '@/services/ads';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -25,12 +24,9 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   useEffect(() => {
-    mobileAds()
-      .initialize()
-      .then(() => initInterstitialAds())
-      .finally(() => {
-        SplashScreen.hideAsync();
-      });
+    initMobileAdsSdk().finally(() => {
+      SplashScreen.hideAsync();
+    });
   }, []);
 
   return (
